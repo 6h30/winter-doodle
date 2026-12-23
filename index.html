@@ -450,9 +450,8 @@ h1 span{color:var(--vang)}
       so = (i + BAI.length) % BAI.length;
       const bai = BAI[so], { not, phach } = dich(bai), giay = 60 / bai.bpm, dau = ac.currentTime + .12;
       cua = ac.createGain(); cua.gain.value = muc(); cua.connect(ac.destination);
-      for (let lan = 0; lan < 2; lan++)                  // mỗi bài hát hai lượt rồi sang bài kế
-        for (const n of not) tieng(ac, tanSo(n.m), dau + (lan * phach + n.t) * giay, n.d * giay, n.to);
-      het = dau + 2 * phach * giay + 1.2;
+      for (const n of not) tieng(ac, tanSo(n.m), dau + n.t * giay, n.d * giay, n.to);
+      het = dau + phach * giay + 1.2;                    // hết bài thì tự sang bài kế, hết danh sách quay lại bài 1
       dang = true;
       dong = setInterval(() => { if (ac.currentTime >= het) hat(so + 1); }, 400);
       khiDoi(so, dang);
