@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4d3a">
+<title>Winter Doodle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 63 36 97 38 71 60 80 94 50 75 20 94 29 60 3 38 37 36Z' fill='%23eab03a'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+/* Bảng màu: xanh thông làm nền, kem làm giấy, đỏ mọng và vàng sao làm điểm nhấn */
+:root{--thong:#1f4d3a;--thong-dam:#153828;--giay:#fffdf6;--do:#c23b3b;--vang:#eab03a;--muc:#26302f;
+  --chu:'Baloo 2',ui-rounded,'Segoe UI',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--thong);color:var(--giay);font-family:var(--chu);-webkit-tap-highlight-color:transparent;user-select:none}
+[hidden]{display:none!important}
+button{font:700 1rem var(--chu);cursor:pointer;border:0;border-radius:999px;color:var(--muc);background:var(--giay);padding:.55em 1.2em;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--vang);outline-offset:3px}
+.man{position:fixed;inset:0;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+
+#tuyet{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* màn mở đầu */
+#dau{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.4vh,22px);text-align:center;cursor:pointer;z-index:1;overflow:auto}
+h1{font-weight:800;font-size:clamp(2.6rem,min(11vw,13vh),7rem);line-height:1;text-wrap:balance}
+h1 span{color:var(--vang)}
+#qua{background:none;padding:0;width:clamp(150px,min(48vw,36vh),340px);aspect-ratio:1;animation:lac 2.4s ease-in-out infinite}
+#qua svg{width:100%;height:100%;display:block}
+@keyframes lac{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-7deg)}82%{transform:rotate(6deg)}88%{transform:rotate(-3deg)}94%{transform:rotate(2deg)}}
+.moi{font-size:clamp(1.2rem,3.4vw,2rem);font-weight:700}
+.en{display:block;font-size:.62em;font-weight:500;opacity:.8}
+.loc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;cursor:default;padding:6px}
+.loc button{background:transparent;color:var(--giay);box-shadow:inset 0 0 0 2px rgba(255,253,246,.55)}
+.loc button[aria-pressed=true]{background:var(--vang);color:var(--muc);box-shadow:none}
+
+/* màn vẽ */
+#ve{display:grid;gap:14px;z-index:1;grid-template:"dong" auto "tranh" 1fr "nut" auto / 100%}
+.dong{grid-area:dong;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.nhan{background:var(--vang);color:var(--muc);border-radius:999px;padding:.05em .9em;font-weight:700;font-size:.95rem}
+#ten{font-size:clamp(1.25rem,3.6vw,2.1rem);font-weight:800;line-height:1.15;text-wrap:balance}
+#gio{font-size:clamp(3.4rem,min(17vw,13vh),8rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.thanh{width:min(100%,420px);height:18px;border-radius:999px;background:var(--thong-dam);overflow:hidden}
+#con{height:100%;width:100%;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--do) 0 12px,var(--giay) 12px 24px)}
+.gap #gio{color:var(--vang);animation:nhip 1s ease-in-out infinite}
+@keyframes nhip{50%{transform:scale(1.08)}}
+.tranh{grid-area:tranh;container-type:size;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#giay{width:min(100cqw,100cqh);aspect-ratio:1;background:var(--giay);border-radius:clamp(16px,3vmin,32px);padding:3%;box-shadow:0 10px 0 var(--thong-dam)}
+#giay svg{width:100%;height:100%;display:block}
+#giay.moi-mo{animation:hien .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes hien{from{transform:scale(.4) rotate(-8deg)}}
+.nut{grid-area:nut;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center}
+.nut .chinh{background:var(--do);color:var(--giay)}
+.nho{background:var(--thong-dam);color:var(--giay)}
+@media (orientation:landscape){
+  #ve{grid-template:"tranh dong" 1fr "tranh nut" auto / 1fr minmax(240px,34vw);column-gap:24px}
+  .dong{justify-content:center}
+  #gio{font-size:clamp(3.4rem,min(10vw,22vh),9rem)}
+}
+@media (max-height:460px){#qua{width:28vh}#dau{gap:6px}h1{font-size:2.4rem}.dong{gap:2px}#gio{font-size:3rem}#ten{font-size:1.1rem}.nut button{font-size:.85rem;padding:.4em .8em}}
+
+/* hết giờ */
+#het{display:flex;align-items:center;justify-content:center;background:rgba(21,56,40,.78);z-index:2;cursor:pointer}
+.hop{background:var(--giay);color:var(--muc);border-radius:28px;padding:24px 28px;text-align:center;max-width:460px;width:100%;display:flex;flex-direction:column;gap:14px;align-items:center}
+.hop h2{font-size:clamp(2.4rem,9vw,4rem);color:var(--do);line-height:1.05}
+.hop p{font-size:1.2rem;font-weight:700}
+.hop .chinh{background:var(--do);color:var(--giay);font-size:1.25rem}
+.hop .phu{box-shadow:inset 0 0 0 2px var(--muc)}
+.hop .hang{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="tuyet" aria-hidden="true"></canvas>
+
+<main id="dau" class="man">
+  <h1>Winter <span>Doodle</span></h1>
+  <button id="qua" aria-label="Mở quà, hiện một hình ngẫu nhiên"></button>
+  <p class="moi">Bấm vào màn hình để mở một hình nhé!<span class="en">Tap anywhere to unwrap a drawing</span></p>
+  <div class="loc" role="group" aria-label="Chọn thời gian vẽ">
+    <button data-m="0" aria-pressed="true">Tất cả · All</button>
+    <button data-m="2" aria-pressed="false">2 phút · min</button>
+    <button data-m="3" aria-pressed="false">3 phút · min</button>
+    <button data-m="5" aria-pressed="false">5 phút · min</button>
+  </div>
+</main>
+
+<section id="ve" class="man" hidden>
+  <header class="dong">
+    <span class="nhan" id="muc"></span>
+    <h2 id="ten"></h2>
+    <div id="gio" role="timer"></div>
+    <div class="thanh" aria-hidden="true"><div id="con"></div></div>
+  </header>
+  <div class="tranh"><div id="giay"></div></div>
+  <nav class="nut">
+    <button id="dung" class="chinh"></button>
+    <button id="khac">Hình khác · Next</button>
+    <button id="them">+1 phút · min</button>
+    <button id="chuong" class="nho"></button>
+    <button id="toan" class="nho">Toàn màn hình · Full screen</button>
+    <button id="ve-dau" class="nho">Trang đầu · Home</button>
+  </nav>
+</section>
+
+<div id="het" class="man" hidden>
+  <div class="hop" role="dialog" aria-modal="true" aria-labelledby="het-chu">
+    <h2 id="het-chu">Hết giờ!</h2>
+    <p>Đặt bút xuống và khoe tranh nào!<span class="en">Pencils down, show your drawing!</span></p>
+    <div class="hang">
+      <button id="tiep" class="chinh">Mở hình mới · New drawing</button>
+      <button id="them-het" class="phu">Thêm 1 phút · One more minute</button>
+    </div>
+  </div>
+</div>
+
+<script>// Bộ vẽ "vẽ sáng tạo": mảng màu sáp + nét mực run tay. Không phụ thuộc thư viện nào.
+// Dùng trong trình duyệt (window.VE) hoặc Node (require). Mọi thuộc tính ghi thẳng vào
+// từng phần tử SVG (không dùng CSS) nên tệp SVG mang đi đâu cũng hiện đúng.
+(function (root) {
+  const COLORS = {
+    cam: '#ff8c1a', tim: '#d3b3e8', la: '#1b7f40', oliu: '#a9b83c', hong: '#f59fd3', man: '#d62f8d',
+    san: '#ff6f61', do: '#e2463c', vang: '#ffc93c', ngoc: '#56c0b8', xanh: '#4a82d6', nau: '#a06b41',
+    be: '#f1d3a6', kem: '#fff3da', trang: '#ffffff', xam: '#b9c0c2', den: '#26302f',
+  };
+
+  // Một lệnh vẽ → {tag, attrs, shade, guide, fill}. fill là TÊN màu (đổi bảng màu lúc dựng).
+  function parseCmd(raw) {
+    let s = raw.trim();
+    let shade = false, guide = false, fill = null;
+    while (s[0] === '~' || s[0] === '-' || s[0] === '=') {
+      if (s[0] === '=') {
+        const m = /^=([a-z]+)\s+/.exec(s);
+        if (!m || !COLORS[m[1]]) throw new Error('Màu lạ: ' + raw);
+        fill = m[1];
+        s = s.slice(m[0].length).trim();
+        continue;
+      }
+      if (s[0] === '~') shade = true; else guide = true;
+      s = s.slice(1).trim();
+    }
+    let tag, attrs;
+    if (s[0] === 'M') {
+      if (!/^[MLCQTAZ0-9 ,.\-]+$/.test(s)) throw new Error('Path chỉ dùng M L C Q T A Z viết hoa: ' + s);
+      tag = 'path'; attrs = { d: s };
+    } else {
+      const [k, ...rest] = s.split(/\s+/);
+      const n = rest.map(Number);
+      if (n.some(v => !Number.isFinite(v))) throw new Error('Số sai: ' + raw);
+      const need = (lo, hi) => { if (n.length < lo || n.length > hi) throw new Error('Thiếu hoặc thừa số: ' + raw); };
+      if (k === 'c') { need(3, 3); tag = 'circle'; attrs = { cx: n[0], cy: n[1], r: n[2] }; }
+      else if (k === 'e') {
+        need(4, 5); tag = 'ellipse'; attrs = { cx: n[0], cy: n[1], rx: n[2], ry: n[3] };
+        if (n[4]) attrs.transform = `rotate(${n[4]} ${n[0]} ${n[1]})`;
+      }
+      else if (k === 'l') { need(4, 4); tag = 'line'; attrs = { x1: n[0], y1: n[1], x2: n[2], y2: n[3] }; }
+      else if (k === 'r') { need(4, 5); tag = 'rect'; attrs = { x: n[0], y: n[1], width: n[2], height: n[3] }; if (n[4]) attrs.rx = n[4]; }
+      else if (k === 'd') { need(2, 3); tag = 'circle'; attrs = { cx: n[0], cy: n[1], r: n[2] || 1.4, class: 'dot' }; }
+      else throw new Error('Lệnh lạ: ' + raw);
+    }
+    return { tag, attrs, shade, guide, fill };
+  }
+
+  // Một bước "nhãn@lệnh;lệnh" (nhãn có thể bỏ trống, bỏ cả @)
+  function parseStep(step) {
+    const at = step.indexOf('@');
+    return { label: at < 0 ? '' : step.slice(0, at), cmds: step.slice(at + 1).split(';').filter(c => c.trim()).map(parseCmd) };
+  }
+
+  /* ----- Làm nét run như vẽ tay: đổi mỗi hình thành chuỗi điểm rồi xê dịch nhẹ ----- */
+  // Trả về danh sách các nét, mỗi nét là một mảng điểm
+  function toLines(c) {
+    const a = c.attrs, out = [];
+    const oval = (cx, cy, rx, ry, rot) => {
+      const n = Math.max(16, Math.ceil((rx + ry) * 2));
+      const co = Math.cos(rot), si = Math.sin(rot), pts = [];
+      // vẽ quá một vòng một chút, như tay người khép hình tròn
+      for (let i = 0; i <= n + 2; i++) {
+        const t = i / n * 6.2832 - 1.9, x = rx * Math.cos(t), y = ry * Math.sin(t);
+        pts.push([cx + x * co - y * si, cy + x * si + y * co]);
+      }
+      return pts;
+    };
+    const seg = (pts, f, len) => {
+      const n = Math.max(1, Math.ceil(len / 1.6));
+      for (let i = 1; i <= n; i++) pts.push(f(i / n));
+    };
+    const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const line = (pts, p, q) => seg(pts, t => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], dist(p, q));
+    if (c.tag === 'circle') out.push(oval(a.cx, a.cy, a.r, a.r, 0));
+    else if (c.tag === 'ellipse') {
+      const m = /rotate\((-?[\d.]+)/.exec(a.transform || '');
+      out.push(oval(a.cx, a.cy, a.rx, a.ry, m ? m[1] * Math.PI / 180 : 0));
+    } else if (c.tag === 'line') {
+      const pts = [[a.x1, a.y1]];
+      line(pts, pts[0], [a.x2, a.y2]);
+      out.push(pts);
+    } else if (c.tag === 'rect') {
+      const { x, y, width: w, height: h } = a;
+      const r = Math.min(a.rx || 0, w / 2, h / 2);
+      // mảng màu cần một đường khép kín, không tách bốn cạnh
+      if (r || c.fill) return toLines({ tag: 'path', attrs: { d:
+        `M ${x + r} ${y} L ${x + w - r} ${y} Q ${x + w} ${y} ${x + w} ${y + r} L ${x + w} ${y + h - r} Q ${x + w} ${y + h} ${x + w - r} ${y + h} L ${x + r} ${y + h} Q ${x} ${y + h} ${x} ${y + h - r} L ${x} ${y + r} Q ${x} ${y} ${x + r} ${y} Z` } });
+      // bốn cạnh vẽ riêng, hơi lấn qua góc
+      [[[x - .6, y], [x + w + .5, y]], [[x + w, y - .5], [x + w, y + h + .6]],
+        [[x + w + .6, y + h], [x - .5, y + h]], [[x, y + h + .5], [x, y - .6]]].forEach(([p, q]) => {
+        const pts = [p]; line(pts, p, q); out.push(pts);
+      });
+    } else {
+      let pts = null, cur = [0, 0], start = cur, ctrl = null;
+      const parts = a.d.match(/[MLCQTAZ]|-?\d*\.?\d+/g);
+      let k = 0, cmd = '';
+      const num = () => Number(parts[k++]);
+      const pt = () => [num(), num()];
+      while (k < parts.length) {
+        if (/[A-Z]/.test(parts[k])) cmd = parts[k++];
+        const p0 = cur;
+        if (cmd === 'Z') { if (pts) line(pts, p0, start); cur = start; ctrl = null; cmd = ''; continue; }
+        if (cmd === 'M') { cur = start = pt(); pts = [cur]; out.push(pts); cmd = 'L'; ctrl = null; continue; }
+        if (cmd === 'L') { cur = pt(); line(pts, p0, cur); ctrl = null; }
+        else if (cmd === 'C') {
+          const p1 = pt(), p2 = pt(); cur = pt();
+          seg(pts, t => { const u = 1 - t; return [0, 1].map(i => u * u * u * p0[i] + 3 * u * u * t * p1[i] + 3 * u * t * t * p2[i] + t * t * t * cur[i]); },
+            dist(p0, p1) + dist(p1, p2) + dist(p2, cur));
+          ctrl = null;
+        } else if (cmd === 'Q' || cmd === 'T') {
+          const p1 = cmd === 'Q' ? pt() : ctrl ? [2 * p0[0] - ctrl[0], 2 * p0[1] - ctrl[1]] : p0;
+          cur = pt();
+          seg(pts, t => { const u = 1 - t; return [0, 1].map(i => u * u * p0[i] + 2 * u * t * p1[i] + t * t * cur[i]); },
+            dist(p0, p1) + dist(p1, cur));
+          ctrl = p1;
+        } else if (cmd === 'A') {
+          let rx = Math.abs(num()), ry = Math.abs(num());
+          const phi = num() * Math.PI / 180, large = num(), sweep = num();
+          cur = pt(); ctrl = null;
+          if (!rx || !ry) { line(pts, p0, cur); continue; }
+          // đổi cung từ hai đầu mút sang tâm (theo đặc tả SVG)
+          const co = Math.cos(phi), si = Math.sin(phi);
+          const dx = (p0[0] - cur[0]) / 2, dy = (p0[1] - cur[1]) / 2;
+          const x1 = co * dx + si * dy, y1 = -si * dx + co * dy;
+          const big = x1 * x1 / (rx * rx) + y1 * y1 / (ry * ry);
+          if (big > 1) { rx *= Math.sqrt(big); ry *= Math.sqrt(big); }
+          const top = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1;
+          const f = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, top / (rx * rx * y1 * y1 + ry * ry * x1 * x1)));
+          const cx1 = f * rx * y1 / ry, cy1 = -f * ry * x1 / rx;
+          const cx = co * cx1 - si * cy1 + (p0[0] + cur[0]) / 2, cy = si * cx1 + co * cy1 + (p0[1] + cur[1]) / 2;
+          const a1 = Math.atan2((y1 - cy1) / ry, (x1 - cx1) / rx);
+          let da = Math.atan2((-y1 - cy1) / ry, (-x1 - cx1) / rx) - a1;
+          if (!sweep && da > 0) da -= 6.2832; else if (sweep && da < 0) da += 6.2832;
+          seg(pts, t => { const g = a1 + da * t; return [cx + rx * Math.cos(g) * co - ry * Math.sin(g) * si, cy + rx * Math.cos(g) * si + ry * Math.sin(g) * co]; },
+            Math.abs(da) * Math.max(rx, ry));
+        } else break;
+      }
+    }
+    return out;
+  }
+
+  // Độ run phụ thuộc vị trí trên nét, cố định theo seed nên mỗi lần vẽ lại vẫn y nguyên
+  function wobble(pts, seed, amp) {
+    let len = 0;
+    return pts.map((p, i) => {
+      const q = pts[i + 1] || p, o = pts[i - 1] || p;
+      len += Math.hypot(p[0] - o[0], p[1] - o[1]);
+      const tx = q[0] - o[0], ty = q[1] - o[1], d = Math.hypot(tx, ty) || 1;
+      const w = amp * (Math.sin(len * .1 + seed * 1.7) + .4 * Math.sin(len * .33 + seed * 3.1));
+      return [p[0] - ty / d * w, p[1] + tx / d * w];
+    });
+  }
+  const toD = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+
+
+
+  let seq = 0;
+  const grainDef = id => `<defs><pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">` +
+    '<path d="M0 1.2h4M3 3.1h3.4M.6 5.4h2.8" stroke="#fff" stroke-width=".55" opacity=".34" fill="none"/>' +
+    '<path d="M2 2.2h2M4.4 6.3h2" stroke="#000" stroke-width=".4" opacity=".07" fill="none"/></pattern></defs>';
+
+  function cmdSVG(c, seed, now, o, grainId) {
+    const lines = () => toLines(c);
+    const d = (s, amp) => lines().map((l, i) => toD(wobble(l, s + i, amp * o.wobble))).join('');
+    if (c.fill) {
+      const shape = lines().map((l, i) => toD(wobble(l, seed + i, .35 * o.wobble)) + 'Z').join('');
+      const colour = o.colors[c.fill];
+      const edge = now ? `stroke="${o.accent}" stroke-width="1.2" stroke-dasharray="2.4 2"` : `stroke="${colour}" stroke-width=".5"`;
+      return `<path d="${shape}" fill="${colour}" ${edge}/>` + (grainId ? `<path d="${shape}" fill="url(#${grainId})"/>` : '');
+    }
+    const ink = now ? o.accent : o.ink;
+    if (c.shade) return `<path d="${d(seed, 0)}Z" fill="${ink}" opacity=".18"/>`;
+    if (c.attrs.class === 'dot') return `<circle cx="${c.attrs.cx}" cy="${c.attrs.cy}" r="${c.attrs.r}" fill="${ink}"/>`;
+    if (c.guide) return `<path d="${d(seed, 0)}" fill="none" stroke="${now ? o.accent : o.guide}" stroke-width=".7" stroke-dasharray="2 2.4"/>`;
+    const w = (now ? 1.8 : 1.3) * o.stroke;
+    const pen = (dd, width, more) => `<path d="${dd}" fill="none" stroke="${ink}" stroke-width="${width.toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"${more}/>`;
+    return pen(d(seed, .3), w, '') + (o.wobble ? pen(d(seed + 4.3, .48), w * .46, ' opacity=".5"') : '');
+  }
+
+  /**
+   * drawing: { steps: [...] } hoặc { cmds: [...] }, thêm box: [rộng, cao] nếu không phải khung 100×100.
+   * opts: upto (số bước hiện), highlight (tô nổi bước cuối), ink, accent, guide, background,
+   *       colors (ghi đè bảng màu theo tên), grain (vân sáp), wobble (0 = nét thẳng), stroke (hệ số độ dày),
+   *       size (px, ghi width/height), id (tiền tố cho vân sáp khi nhúng nhiều hình)
+   */
+  function toSVG(drawing, opts = {}) {
+    const o = Object.assign({ ink: '#23302f', accent: '#ff6f61', guide: '#8aa0ad', grain: true, wobble: 1, stroke: 1 }, opts);
+    o.colors = Object.assign({}, COLORS, opts.colors);
+    const steps = (drawing.steps || [drawing.cmds.join(';')]).map(parseStep);
+    const n = o.upto == null ? steps.length : o.upto;
+    const [w, h] = drawing.box || [100, 100];
+    const id = (o.id || 'sap') + (seq++);
+    const grainId = o.grain && steps.some(s => s.cmds.some(c => c.fill)) ? id : null;
+    let body = grainId ? grainDef(grainId) : '';
+    if (o.background) body += `<rect x="-2" y="-2" width="${w + 4}" height="${h + 4}" fill="${o.background}"/>`;
+    steps.slice(0, n).forEach((st, i) => {
+      const now = o.highlight && i === n - 1;
+      body += st.cmds.map((c, j) => cmdSVG(c, i * 7 + j * 3, now, o, grainId)).join('');
+    });
+    const size = o.size ? ` width="${o.size}" height="${Math.round(o.size * h / w)}"` : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ${w + 4} ${h + 4}"${size}>${body}</svg>`;
+  }
+
+  const api = { COLORS, parseCmd, parseStep, toLines, toSVG };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.VE = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+const HINH = [{"name":"keo-gay","title":"Cây kẹo gậy quàng khăn|A candy cane in a scarf","m":2,"cmds":["=trang M 36 93 L 36 34 C 36 2 80 2 80 32 L 80 42 L 62 42 L 62 32 C 62 20 54 20 54 34 L 54 93 Z","M 36 93 L 36 34 C 36 2 80 2 80 32 L 80 42 L 62 42 L 62 32 C 62 20 54 20 54 34 L 54 93 Z","=do M 36 72 L 54 64 L 54 74 L 36 82 Z","=do M 36 90 L 54 82 L 54 92 L 36 93 Z","=do M 39 18 L 55 27 L 54 35 L 36 32 Z","=do M 55 9 L 68 10 L 61 22 L 56 23 Z","=do M 62 34 L 80 30 L 80 38 L 62 42 Z","M 37.8 39 Q 41 42.84 44.2 39","M 46.8 39 Q 50 42.84 53.2 39","M 41.5 45 Q 45.5 48.6 49.5 45","=la M 33 52 Q 45 58 57 52 L 57 61 Q 45 68 33 61 Z","=la M 50 60 L 64 76 L 55 80 L 45 63 Z","l 56 80 57 85","l 60 79 62 83","l 16 93 82 93"]},{"name":"ngoi-sao","title":"Ngôi sao ngủ gật|A sleepy star","m":2,"cmds":["l 50 2 50 20","=vang M 50 17 L 61.8 40.8 L 88 44.6 L 69 63.2 L 73.5 89.4 L 50 77 L 26.5 89.4 L 31 63.2 L 12 44.6 L 38.2 40.8 Z","=do M 50 18 C 38 4 30 24 50 20 Z","=do M 50 18 C 62 4 70 24 50 20 Z","M 37.8 55 Q 41 58.84 44.2 55","M 55.8 55 Q 59 58.84 62.2 55","M 44 63 Q 50 68.4 56 63","=hong c 34 63 3.2","=hong c 66 63 3.2","l 10.5 42.6 4.9 40.6","l 89.5 42.6 95.1 40.6","l 79.7 86.7 83.9 90.9","l 20.3 86.7 16.1 90.9"]},{"name":"hai-chuong","title":"Hai quả chuông nháy mắt|Two winking bells","m":2,"cmds":["=vang M 31 30 C 15 32 19 54 7 70 L 49 72 C 44 56 50 32 31 30 Z","=vang M 69 30 C 85 32 81 54 93 70 L 51 72 C 56 56 50 32 69 30 Z","=nau c 28 77 5","=nau c 72 77 5","=do M 50 24 C 26 4 18 38 50 28 Z","=do M 50 24 C 74 4 82 38 50 28 Z","=do M 48 27 L 38 46 L 44 43 L 47 48 L 53 28 Z","=do M 52 27 L 64 44 L 58 43 L 57 49 L 48 29 Z","=do c 50 26 4","M 19.8 52 Q 23 55.84 26.2 52","M 31.8 52 Q 35 55.84 38.2 52","M 24 59 Q 29 63.5 34 59","d 64 52 2","M 73.8 52 Q 77 55.84 80.2 52","M 66 59 Q 71 63.5 76 59","l 4 44 11 47","l 4 56 10 57","l 96 44 89 47","l 96 56 90 57"]},{"name":"tat-co-chuot","title":"Chú chuột trốn trong tất|A mouse in the stocking","m":2,"cmds":["M 66 26 C 84 12 86 38 68 32","=do M 32 32 L 66 32 L 66 62 C 68 72 84 70 87 80 C 90 93 74 95 62 94 C 44 93 32 84 32 68 Z","=la M 87 80 C 90 93 74 95 70 94 C 68 84 76 76 87 80 Z","=la M 32 66 C 46 66 50 78 46 90 C 36 86 32 78 32 66 Z","=xam c 37 12 6","=xam c 57 12 6","=hong c 37 12 3","=hong c 57 12 3","=xam e 47 20 12 11","d 42 18 1.6","d 52 18 1.6","=hong c 47 22 2","l 36 21 26 19","l 37 24 27 26","l 58 21 68 19","l 57 24 67 26","=trang r 27 26 44 12 4","r 27 26 44 12 4","=xam c 39 27 3.4","=xam c 55 27 3.4","l 42 56 58 56","l 46 49.1 54 62.9","l 54 49.1 46 62.9"]},{"name":"meo-hop-qua","title":"Có ai trong hộp quà|Who is in the box","m":2,"cmds":["=ngoc M 14 24 L 76 8 L 79 18 L 17 34 Z","M 14 24 L 76 8 L 79 18 L 17 34 Z","=do M 45 14 C 32 0 28 18 45 17 Z","=do M 45 14 C 54 -1 64 10 47 17 Z","=cam c 50 48 18","=cam M 34 42 L 33 29 L 46 33 Z","=cam M 54 33 L 67 29 L 66 42 Z","d 43 43 2.4","d 57 43 2.4","=hong c 50 47 2","l 38 46 26 44","l 62 46 74 44","=cam M 76 66 C 90 68 86 48 95 48 C 101 48 99 57 95 56 C 93 62 94 78 76 76 Z","=ngoc r 22 50 56 42","r 22 50 56 42","=do r 45 50 10 42","=cam e 35 51 6 4.5","=cam e 65 51 6 4.5","l 8 93 92 93"]},{"name":"mu-noel","title":"Chim đậu trên mũ Noel|A bird on Santa’s hat","m":2,"cmds":["=do M 18 72 C 22 42 38 20 56 20 C 72 20 86 32 86 56 C 78 46 70 40 66 42 C 72 52 74 62 76 72 Z","=trang r 12 68 70 18 9","r 12 68 70 18 9","=trang c 84 62 10","c 84 62 10","=vang c 52 11 9","=cam M 60 8 L 67 11 L 60 14 Z","d 55 9 1.3","=cam M 46 12 L 38 8 L 40 17 Z","l 49 19 49 23","l 55 19 55 23","l 8 92 30 92","l 46 93 78 93"]},{"name":"nguoi-tuyet-mui-dai","title":"Người tuyết mũi dài|The long-nosed snowman","m":2,"cmds":["=trang c 40 58 30","c 40 58 30","=den r 25 12 30 22 3","=do r 25 27 30 7","=den r 14 32 52 6 3","d 31 50 3","d 47 50 3","=cam M 40 56 L 96 63 L 40 68 Z","l 54 58 55 62","l 68 61 69 64","=xanh c 78 52 8","=vang M 85 49 L 92 52 L 85 55 Z","d 81 50 1.3","=xanh M 72 52 L 62 47 L 66 58 Z","l 76 59 76 61","l 82 59 82 62","d 27 68 1.6","d 33 73 1.6","d 40 75 1.6","d 47 73 1.6","=la M 17 79 Q 40 96 64 79 L 68 87 Q 40 106 13 87 Z","=la M 56 86 L 72 96 L 62 98 L 50 90 Z"]},{"name":"cay-thong-cuoi","title":"Cây thông mỉm cười|A smiling fir","m":2,"cmds":["=nau r 43 80 14 14","r 43 80 14 14","=la M 50 46 L 88 82 Q 78 88 69 81 Q 60 89 50 82 Q 40 89 31 81 Q 22 88 12 82 Z","=la M 50 29 L 80 62 Q 72 67 65 61 Q 57 68 50 62 Q 43 68 35 61 Q 28 67 20 62 Z","=la M 50 13 L 70 41 Q 63 46 57 40 Q 50 47 43 40 Q 37 46 30 41 Z","=vang M 50 0 L 52.9 7 L 60.5 7.6 L 54.7 12.5 L 56.5 19.9 L 50 16 L 43.5 19.9 L 45.3 12.5 L 39.5 7.6 L 47.1 7 Z","M 39.8 51 Q 43 54.84 46.2 51","M 53.8 51 Q 57 54.84 60.2 51","M 45 55 Q 50 59.5 55 55","=hong c 36 56 3.2","=hong c 64 56 3.2","=do c 30 76 4","=vang c 50 73 4","=do c 70 76 4","=vang c 57 34 3","l 14 94 86 94"]},{"name":"banh-gung","title":"Người bánh gừng bị cắn|The nibbled gingerbread man","m":2,"cmds":["=nau M 38 36 L 16 43 C 7 46 10 60 20 58 L 36 55 L 34 66 L 21 84 C 16 94 31 99 36 90 L 50 73 L 64 90 C 69 99 84 94 79 84 L 66 66 L 64 55 L 82 58 C 92 60 94 46 84 43 L 62 36 Z","=nau c 50 23 19","=trang c 93 49 7","=trang c 90 41 4.5","M 90 37 Q 84 40 87 45 Q 83 50 87 53 Q 87 58 91 58","d 43 19 2.4","d 57 19 2.4","=den e 50 31 3.2 4.2","l 39 12 45 14","l 61 12 55 14","=do c 50 47 3.6","=vang c 50 57 3.6","=do c 50 67 3.4","=trang M 17 45 Q 22 50 18 58 L 22 57 Q 26 49 21 44 Z","=trang M 23 81 Q 31 82 37 88 L 39 85 Q 32 78 26 77 Z","=trang M 77 81 Q 69 82 63 88 L 61 85 Q 68 78 74 77 Z","d 93 66 1.3","d 89 72 1","d 95 77 1.2"]},{"name":"gang-tay","title":"Đôi găng tay nắm nhau|Mittens holding hands","m":2,"cmds":["M 27 42 C 24 4 76 4 73 42","=do M 15 46 L 40 46 L 40 60 C 46 54 56 58 52 66 L 40 76 C 40 94 14 94 12 76 Z","=xanh M 85 46 L 60 46 L 60 60 C 54 54 44 62 49 70 L 60 76 C 60 94 86 94 88 76 Z","=trang r 13 40 29 11 3","r 13 40 29 11 3","=trang r 58 40 29 11 3","r 58 40 29 11 3","l 19 42 19 49","l 25 42 25 49","l 31 42 31 49","l 37 42 37 49","l 64 42 64 49","l 70 42 70 49","l 76 42 76 49","l 82 42 82 49","l 19 66 35 66","l 23 59.1 31 72.9","l 31 59.1 23 72.9","l 65 66 81 66","l 69 59.1 77 72.9","l 77 59.1 69 72.9","=do M 50 13 C 40 2 34 20 50 15 Z","=do M 50 13 C 60 2 66 20 50 15 Z"]},{"name":"qua-chau-heo","title":"Quả châu hóa heo con|A piggy bauble","m":2,"cmds":["M 45 13 C 42 1 58 1 55 13","=hong c 50 57 36","=do M 24 36 L 19 19 L 40 26 Z","=do M 76 36 L 81 19 L 60 26 Z","=vang r 40 12 20 12 3","=san e 50 64 15 11","=den e 45 64 2.2 3.4","=den e 55 64 2.2 3.4","M 30.8 47 Q 34 50.84 37.2 47","M 62.8 47 Q 66 50.84 69.2 47","=hong c 25 60 3.2","=hong c 75 60 3.2","M 45 80 Q 50 84.5 55 80","=trang e 24 47 3 8 35","M 84 64 C 94 62 94 74 87 72 C 85 68 92 68 94 74"]},{"name":"qua-nhua-ruoi","title":"Ba quả đỏ tám chuyện|Three chatty berries","m":2,"cmds":["=la M 46 46 L 39 30 L 33 39 L 22 24 L 18 38 L 4 32 L 11 47 L 2 57 L 17 57 L 15 70 L 28 61 L 36 70 L 39 57 Z","=oliu M 54 46 L 61 30 L 67 39 L 78 24 L 82 38 L 96 32 L 89 47 L 98 57 L 83 57 L 85 70 L 72 61 L 64 70 L 61 57 Z","M 46 50 Q 28 44 12 40","M 54 50 Q 72 44 88 40","=do c 37 63 13","=do c 63 63 13","=do c 50 82 13","M 29.8 60 Q 33 63.84 36.2 60","M 38.8 60 Q 42 63.84 45.2 60","M 32 66 Q 37 70.5 42 66","d 59 61 2","M 64.8 60 Q 68 63.84 71.2 60","M 58 68 Q 63 72.5 68 68","d 45 80 2","d 55 80 2","=den e 50 87 2.6 3"]},{"name":"ngon-nen","title":"Ngọn nến say ngủ|A dozing candle","m":2,"cmds":["M 76 86 C 96 86 94 68 80 76","=xanh e 50 88 30 7","=kem r 34 40 32 48 3","r 34 40 32 48 3","=trang M 34 40 L 66 40 L 66 52 Q 61 58 58 49 L 52 48 Q 50 62 44 58 L 42 48 Q 38 54 34 49 Z","M 34 40 L 66 40 L 66 52 Q 61 58 58 49 L 52 48 Q 50 62 44 58 L 42 48 Q 38 54 34 49 Z","=cam M 50 6 C 66 20 64 38 50 39 C 36 38 34 20 50 6 Z","=vang M 50 20 C 58 27 57 36 50 37 C 43 36 42 27 50 20 Z","M 38.8 66 Q 42 69.84 45.2 66","M 54.8 66 Q 58 69.84 61.2 66","M 44 74 Q 50 79.4 56 74","=hong c 39 74 3.2","=hong c 61 74 3.2","l 24 16 31 22","l 76 16 69 22","l 20 30 28 31","l 80 30 72 31"]},{"name":"ly-cacao","title":"Kẹo dẻo tắm cacao|A marshmallow bath","m":2,"cmds":["=do M 68 52 C 94 47 96 84 68 82 L 68 74 C 83 76 84 57 68 60 Z","=do M 20 44 L 70 44 L 68 82 C 66 92 24 92 22 82 Z","M 20 44 L 70 44 L 68 82 C 66 92 24 92 22 82 Z","=nau e 45 44 25 8","=trang r 33 20 25 26 9","r 33 20 25 26 9","=nau M 22 45 Q 45 56 68 45 Q 45 49 22 45 Z","M 36.8 30 Q 40 33.84 43.2 30","M 47.8 30 Q 51 33.84 54.2 30","M 40.5 36 Q 45.5 40.5 50.5 36","=hong c 38 36 3.2","=hong c 53 36 3.2","=trang c 31 45 4","=trang c 60 45 4","M 22 30 C 16 24 26 20 20 12","M 70 32 C 64 26 76 22 70 14","=trang r 23 63 44 11","=la e 39 68 6 3 -20","=la e 52 68 6 3 20","=do c 45.5 68 2.6","l 8 92 90 92"]},{"name":"chim-co-do","title":"Chim cổ đỏ quàng khăn|A robin in a scarf","m":2,"cmds":["=nau M 26 46 L 4 30 L 9 56 Z","=nau c 50 54 32","=do M 40 46 C 52 36 76 42 80 56 C 80 74 68 85 54 86 C 40 80 34 62 40 46 Z","=vang M 77 38 L 94 45 L 79 52 Z","d 66 36 3.2","=hong c 70 46 3.4","=la M 22 62 Q 50 78 80 62 L 80 70 Q 50 88 22 71 Z","=la M 30 70 L 20 86 L 30 88 L 38 74 Z","l 46 85 44 91","l 60 85 62 91","=nau r 6 91 88 5 2","=trang M 8 91 Q 16 86 24 91 Z","=vang c 14 14 2","=vang c 86 14 2"]},{"name":"canh-cut-qua","title":"Chim cánh cụt mang quà|A penguin with a present","m":2,"cmds":["=den M 26 52 C 8 62 8 80 22 74 L 30 64 Z","=den M 74 52 C 92 56 94 66 82 70 L 70 66 Z","=den e 50 58 28 35","=trang e 50 68 19 24","e 50 68 19 24","=trang c 42 42 10","=trang c 58 42 10","M 38.8 41 Q 42 44.84 45.2 41","M 54.8 41 Q 58 44.84 61.2 41","=cam M 44 46 L 56 46 L 50 56 Z","=hong c 34 49 3.2","=hong c 66 49 3.2","=do M 28 30 C 34 6 68 2 84 26 C 76 20 72 24 72 30 Z","=trang r 25 25 50 9 4","r 25 25 50 9 4","=trang c 85 29 6","c 85 29 6","=vang r 68 64 20 18 2","r 68 64 20 18 2","=do r 76 64 4 18","M 78 64 C 72 56 66 62 78 64 C 84 56 90 62 78 64","=cam e 38 93 9 4","=cam e 62 93 9 4"]},{"name":"bong-tuyet","title":"Bông tuyết có gương mặt|A snowflake with a face","m":2,"cmds":["=xanh M 47.5 38.3 L 47.8 8.1 L 52.2 8.1 L 52.5 38.3 Z","=xanh M 48.5 22 L 38.9 13.7 L 41 11 L 50 17 Z","=xanh M 51.5 22 L 61.1 13.7 L 59 11 L 50 17 Z","=ngoc c 50 7 4","=xanh M 58.9 42 L 85.2 27.1 L 87.4 30.9 L 61.4 46.3 Z","=xanh M 73.5 34.8 L 75.9 22.2 L 79.3 22.7 L 78.6 33.5 Z","=xanh M 74.9 37.3 L 87 41.5 L 88.3 38.3 L 78.6 33.5 Z","=ngoc c 87.2 28.5 4","=xanh M 61.4 53.7 L 87.4 69.1 L 85.2 72.9 L 58.9 58 Z","=xanh M 74.9 62.7 L 87 58.5 L 88.3 61.7 L 78.6 66.5 Z","=xanh M 73.5 65.2 L 75.9 77.8 L 79.3 77.3 L 78.6 66.5 Z","=ngoc c 87.2 71.5 4","=xanh M 52.5 61.7 L 52.2 91.9 L 47.8 91.9 L 47.5 61.7 Z","=xanh M 51.5 78 L 61.1 86.3 L 59 89 L 50 83 Z","=xanh M 48.5 78 L 38.9 86.3 L 41 89 L 50 83 Z","=ngoc c 50 93 4","=xanh M 41.1 58 L 14.8 72.9 L 12.6 69.1 L 38.6 53.7 Z","=xanh M 26.5 65.2 L 24.1 77.8 L 20.7 77.3 L 21.4 66.5 Z","=xanh M 25.1 62.7 L 13 58.5 L 11.7 61.7 L 21.4 66.5 Z","=ngoc c 12.8 71.5 4","=xanh M 38.6 46.3 L 12.6 30.9 L 14.8 27.1 L 41.1 42 Z","=xanh M 25.1 37.3 L 13 41.5 L 11.7 38.3 L 21.4 33.5 Z","=xanh M 26.5 34.8 L 24.1 22.2 L 20.7 22.7 L 21.4 33.5 Z","=ngoc c 12.8 28.5 4","=ngoc c 50 50 18","M 39.8 47 Q 43 50.84 46.2 47","M 53.8 47 Q 57 50.84 60.2 47","M 44 54 Q 50 59.4 56 54","=hong c 38 55 3.2","=hong c 62 55 3.2","d 16 16 1.4","d 85 82 1.4","d 14 80 1"]},{"name":"qua-thong","title":"Quả thông đội tuyết|A snowy pinecone","m":2,"cmds":["l 42 84 38 93","l 58 84 62 93","=nau M 30 72 C 29 86 47 86 46 72 C 41 66 35 66 30 72 Z","M 30 72 C 29 86 47 86 46 72 C 41 66 35 66 30 72 Z","=nau M 42 74 C 41 88 59 88 58 74 C 53 68 47 68 42 74 Z","M 42 74 C 41 88 59 88 58 74 C 53 68 47 68 42 74 Z","=nau M 54 72 C 53 86 71 86 70 72 C 65 66 59 66 54 72 Z","M 54 72 C 53 86 71 86 70 72 C 65 66 59 66 54 72 Z","=nau M 22 60 C 21 74 39 74 38 60 C 33 54 27 54 22 60 Z","M 22 60 C 21 74 39 74 38 60 C 33 54 27 54 22 60 Z","=nau M 36 62 C 35 76 53 76 52 62 C 47 56 41 56 36 62 Z","M 36 62 C 35 76 53 76 52 62 C 47 56 41 56 36 62 Z","=nau M 48 62 C 47 76 65 76 64 62 C 59 56 53 56 48 62 Z","M 48 62 C 47 76 65 76 64 62 C 59 56 53 56 48 62 Z","=nau M 62 60 C 61 74 79 74 78 60 C 73 54 67 54 62 60 Z","M 62 60 C 61 74 79 74 78 60 C 73 54 67 54 62 60 Z","=nau M 21 46 C 20 60 38 60 37 46 C 32 40 26 40 21 46 Z","M 21 46 C 20 60 38 60 37 46 C 32 40 26 40 21 46 Z","=nau M 63 46 C 62 60 80 60 79 46 C 74 40 68 40 63 46 Z","M 63 46 C 62 60 80 60 79 46 C 74 40 68 40 63 46 Z","=nau M 35 48 C 34 62 52 62 51 48 C 46 42 40 42 35 48 Z","M 35 48 C 34 62 52 62 51 48 C 46 42 40 42 35 48 Z","=nau M 49 48 C 48 62 66 62 65 48 C 60 42 54 42 49 48 Z","M 49 48 C 48 62 66 62 65 48 C 60 42 54 42 49 48 Z","=nau M 29 34 C 28 48 46 48 45 34 C 40 28 34 28 29 34 Z","M 29 34 C 28 48 46 48 45 34 C 40 28 34 28 29 34 Z","=nau M 55 34 C 54 48 72 48 71 34 C 66 28 60 28 55 34 Z","M 55 34 C 54 48 72 48 71 34 C 66 28 60 28 55 34 Z","=nau M 42 34 C 41 48 59 48 58 34 C 53 28 47 28 42 34 Z","M 42 34 C 41 48 59 48 58 34 C 53 28 47 28 42 34 Z","=nau M 36 22 C 35 36 53 36 52 22 C 47 16 41 16 36 22 Z","M 36 22 C 35 36 53 36 52 22 C 47 16 41 16 36 22 Z","=nau M 48 22 C 47 36 65 36 64 22 C 59 16 53 16 48 22 Z","M 48 22 C 47 36 65 36 64 22 C 59 16 53 16 48 22 Z","=trang M 34 22 C 36 4 64 4 66 22 Q 60 30 55 22 Q 50 31 45 22 Q 40 30 34 22 Z","M 34 22 C 36 4 64 4 66 22 Q 60 30 55 22 Q 50 31 45 22 Q 40 30 34 22 Z","=trang c 42 48 7","=trang c 58 48 7","d 43 49 3","d 57 49 3","=den e 50 58 3 2","=cam e 36 94 7 3.5","=cam e 64 94 7 3.5"]},{"name":"den-long","title":"Đèn lồng có đốm lửa vui|A lantern with a happy flame","m":2,"cmds":["c 50 9 6","=xanh M 26 32 L 50 14 L 74 32 Z","=kem M 30 32 L 70 32 L 63 80 L 37 80 Z","M 30 32 L 70 32 L 63 80 L 37 80 Z","=do r 43 62 14 18","=vang M 50 36 C 64 48 62 60 50 62 C 38 60 36 48 50 36 Z","d 46 50 1.8","d 54 50 1.8","M 46 54 Q 50 57.6 54 54","=xanh r 33 80 34 8 3","c 50 92 4","l 10 44 20 47","l 10 62 20 61","l 90 44 80 47","l 90 62 80 61"]},{"name":"vong-la-meo","title":"Mèo ngủ trong vòng lá|A cat napping in a wreath","m":2,"cmds":["=oliu e 79 52 12 6 60","=la e 81 63.3 12 6 80","=oliu e 72.2 70.6 12 6 100","=la e 66.5 80.6 12 6 120","=oliu e 55 80.6 12 6 140","=la e 44.3 84.5 12 6 160","=oliu e 35.5 77.1 12 6 180","=la e 24.7 73.2 12 6 200","=oliu e 22.7 61.9 12 6 220","=la e 17 52 12 6 240","=oliu e 22.7 42.1 12 6 260","=la e 24.7 30.8 12 6 280","=oliu e 35.5 26.9 12 6 300","=la e 44.3 19.5 12 6 320","=oliu e 55 23.4 12 6 340","=la e 66.5 23.4 12 6 360","=oliu e 72.2 33.4 12 6 380","=la e 81 40.7 12 6 400","=cam c 50 54 19","=cam M 33 46 L 33 29 L 47 37 Z","=cam M 53 37 L 67 29 L 67 46 Z","M 38.8 51 Q 42 54.84 45.2 51","M 54.8 51 Q 58 54.84 61.2 51","=den M 47.5 56 L 52.5 56 L 50 59 Z","M 44 61 Q 47 63.7 50 61","M 50 61 Q 53 63.7 56 61","=hong c 37 59 3.2","=hong c 63 59 3.2","=do c 25 31 4","=do c 77 33 4","=do c 82 66 4","=do c 18 64 4","=do M 50 84 C 30 72 28 98 50 87 Z","=do M 50 84 C 70 72 72 98 50 87 Z","=do c 50 85 5"]},{"name":"tuan-loc-den","title":"Tuần lộc vướng dây đèn|A reindeer tangled in lights","m":3,"cmds":["=nau M 38 40 C 30 32 18 34 14 18 L 20 16 L 24 26 L 24 8 L 30 8 L 31 27 L 40 16 L 44 19 L 36 30 L 43 36 Z","=nau M 62 40 C 70 32 82 34 86 18 L 80 16 L 76 26 L 76 8 L 70 8 L 69 27 L 60 16 L 56 19 L 64 30 L 57 36 Z","=nau e 24 52 13 6 -25","=nau e 76 52 13 6 25","=hong e 24 52 7 3 -25","=hong e 76 52 7 3 25","=nau e 50 58 22 27","=be e 50 74 16 13","=do c 50 69 8","=trang c 47 66 2","M 36.8 52 Q 40 55.84 43.2 52","M 56.8 52 Q 60 55.84 63.2 52","M 44 81 Q 50 86.4 56 81","=hong c 33 63 3.2","=hong c 67 63 3.2","M 12 16 Q 28 36 50 26 Q 72 36 88 16","=vang e 21 26.4 2.6 3.6","l 21 22 21 24","=do e 33 31.4 2.6 3.6","l 33 27 33 29","=ngoc e 50 29.4 2.6 3.6","l 50 25 50 27","=vang e 67 31.4 2.6 3.6","l 67 27 67 29","=do e 79 26.4 2.6 3.6","l 79 22 79 24","=la M 32 84 Q 50 96 68 84 L 70 92 Q 50 105 30 92 Z"]},{"name":"nguoi-tuyet-chim","title":"Người tuyết cho chim đậu nhờ|A snowman hosting a bird","m":3,"cmds":["=trang c 46 74 20","c 46 74 20","=trang c 46 46 15","c 46 46 15","=trang c 46 24 12","c 46 24 12","=den r 37 3 18 13 2","=den r 31 14 30 4 2","=do r 37 11 18 4","d 42 22 1.8","d 50 22 1.8","=cam M 45 25 L 66 29 L 45 30 Z","d 40 31 1","d 44 33 1","d 49 33 1","=do M 33 34 Q 46 42 59 34 L 60 40 Q 46 49 32 40 Z","=do M 52 40 L 60 58 L 52 60 L 46 43 Z","d 46 48 2","d 46 56 2","d 46 68 2.4","d 46 78 2.4","M 31 46 L 8 32 M 16 37 L 12 28 M 18 38 L 9 40","M 61 46 L 90 34 M 82 37 L 86 30","=xanh c 83 27 8","=vang M 89 24 L 96 27 L 89 30 Z","d 86 25 1.3","=xanh M 77 28 L 70 20 L 70 32 Z","l 81 34 81 38","l 86 34 86 36","=nau r 81.6 90.8 4.800000000000001 4.800000000000001","=la M 84 71.6 L 95.2 84.4 L 88.8 82.8 L 98.4 92.4 L 69.6 92.4 L 79.2 82.8 L 72.8 84.4 Z","l 6 95 94 95","d 14 14 1.6","d 72 8 1.6","d 92 54 1.6","d 8 60 1.6"]},{"name":"nha-banh-gung","title":"Nhà bánh gừng thơm phức|The gingerbread house","m":3,"cmds":["=do r 66 14 11 24","=trang M 63 16 C 64 8 80 8 80 16 Q 76 20 72 16 Q 68 20 63 16 Z","M 63 16 C 64 8 80 8 80 16 Q 76 20 72 16 Q 68 20 63 16 Z","M 72 8 C 68 2 78 2 72 8","=nau r 22 46 56 48","=nau M 10 50 L 50 14 L 90 50 Z","=trang M 10 50 L 50 14 L 90 50 Q 85 58 78 50 Q 71 58 64 50 Q 57 58 50 50 Q 43 58 36 50 Q 29 58 22 50 Q 16 58 10 50 Z","M 10 50 L 50 14 L 90 50 Q 85 58 78 50 Q 71 58 64 50 Q 57 58 50 50 Q 43 58 36 50 Q 29 58 22 50 Q 16 58 10 50 Z","=ngoc c 38 36 4","=do c 50 26 4","=vang c 62 36 4","=hong c 50 41 4","=do M 42 94 L 42 72 C 42 60 58 60 58 72 L 58 94 Z","d 54 80 1.6","=vang r 27 62 11 12 2","r 27 62 11 12 2","l 32.5 62 32.5 74","l 27 68 38 68","=vang r 62 62 11 12 2","r 62 62 11 12 2","l 67.5 62 67.5 74","l 62 68 73 68","=trang M 6 94 L 6 66 C 6 56 20 56 20 66 L 15 68 C 15 63 12 63 12 67 L 12 94 Z","M 6 94 L 6 66 C 6 56 20 56 20 66 L 15 68 C 15 63 12 63 12 67 L 12 94 Z","=do M 6 76 L 12 72 L 12 78 L 6 82 Z","=do M 6 88 L 12 84 L 12 90 L 6 94 Z","=nau r 85.9 91.2 4.199999999999999 4.199999999999999","=la M 88 74.4 L 97.8 85.6 L 92.2 84.2 L 100.6 92.6 L 75.4 92.6 L 83.8 84.2 L 78.2 85.6 Z","l 4 94 96 94"]},{"name":"xe-truot-qua","title":"Xe trượt chở núi quà|A sleigh piled with gifts","m":3,"cmds":["=ngoc r 26 22 22 30 2","r 26 22 22 30 2","=do r 34 22 6 30","=vang r 48 30 20 24 2","r 48 30 20 24 2","=xanh r 55 30 6 24","=la r 34 8 18 14 2","r 34 8 18 14 2","=vang r 40 8 6 14","M 43 8 C 36 0 32 9 43 8 C 54 0 58 9 43 8","=be M 70 54 C 64 40 66 30 72 28 L 70 22 L 80 24 L 78 28 C 86 32 88 42 82 54 Z","M 70 54 C 64 40 66 30 72 28 L 70 22 L 80 24 L 78 28 C 86 32 88 42 82 54 Z","M 70 29 Q 76 32 80 29","=do M 12 40 C 14 58 22 52 34 52 L 72 52 C 84 52 80 40 90 36 C 100 34 96 46 90 44 C 92 62 82 76 66 76 L 34 76 C 18 76 8 58 12 40 Z","=vang M 20 62 Q 50 72 84 60 L 83 65 Q 50 78 22 67 Z","=xanh r 26 75 5 11","=xanh r 66 75 5 11","=xanh M 10 85 L 78 85 C 90 85 93 73 86 73 C 81 73 81 79 86 80 L 85 83 C 74 83 76 68 87 68 C 100 68 98 91 78 91 L 10 91 Z","d 8 16 1.6","d 90 14 1.6","d 82 96 1","d 18 97 1"]},{"name":"cay-thong-qua","title":"Cây thông và ba hộp quà|A tree with three gifts","m":3,"cmds":["=nau r 44 76 12 14","r 44 76 12 14","=la M 50 40 L 84 80 L 16 80 Z","=la M 50 24 L 76 60 L 24 60 Z","=la M 50 10 L 68 40 L 32 40 Z","=vang M 50 -1 L 52.6 5.4 L 59.5 5.9 L 54.3 10.4 L 55.9 17.1 L 50 13.5 L 44.1 17.1 L 45.7 10.4 L 40.5 5.9 L 47.4 5.4 Z","M 36 36 Q 50 46 64 36","M 30 56 Q 50 68 70 56","M 23 74 Q 50 88 77 74","=do c 42 41 3.4","=vang c 58 41 3","=vang c 39 61 3.4","=do c 52 63 4","=ngoc c 64 60 3.2","=do c 33 79 3.4","=ngoc c 62 80 3.4","=do r 6 74 22 20 2","r 6 74 22 20 2","=vang r 14 74 6 20","M 17 74 C 8 64 6 76 17 74 C 28 64 30 76 17 74","=xanh r 70 80 16 14 2","r 70 80 16 14 2","=trang r 76 80 4 14","=vang r 84 70 13 24 2","r 84 70 13 24 2","=man r 88 70 5 24","l 3 94 98 94","d 14 20 1.6","d 86 24 1.6","d 80 8 1.2","d 20 46 1.2"]},{"name":"ong-gia-noel-to-chim","title":"Chim làm tổ trong râu ông già Noel|A nest in Santa’s beard","m":3,"cmds":["=be c 50 46 21","=trang M 27 46 C 12 52 12 70 24 72 C 20 86 38 94 48 88 C 58 98 76 90 76 78 C 90 76 90 54 73 46 C 66 54 58 52 50 52 C 42 52 34 54 27 46 Z","M 27 46 C 12 52 12 70 24 72 C 20 86 38 94 48 88 C 58 98 76 90 76 78 C 90 76 90 54 73 46 C 66 54 58 52 50 52 C 42 52 34 54 27 46 Z","=trang M 50 52 C 42 46 30 52 28 58 C 36 62 46 60 50 54 C 54 60 64 62 72 58 C 70 52 58 46 50 52 Z","M 50 52 C 42 46 30 52 28 58 C 36 62 46 60 50 54 C 54 60 64 62 72 58 C 70 52 58 46 50 52 Z","=hong c 50 48 6.5","M 36.8 39 Q 40 42.84 43.2 39","M 56.8 39 Q 60 42.84 63.2 39","=hong c 31 47 3.2","=hong c 69 47 3.2","=do M 28 34 C 30 10 62 2 80 20 C 88 28 90 36 90 40 L 82 38 C 80 30 74 30 72 34 Z","=trang r 26 27 49 10 5","r 26 27 49 10 5","=trang c 87 44 7","c 87 44 7","=vang c 66 67 6","=cam M 71 66 L 77 68 L 71 70 Z","d 68 65 1.2","=nau M 54 70 Q 66 86 80 70 Z","M 55 74 Q 66 72 79 73 M 58 78 Q 68 76 75 78","=ngoc e 58 68 3.4 4","d 12 22 1.6","d 90 66 1.6","d 10 88 1.2"]},{"name":"meo-day-den","title":"Mèo quấn dây đèn|A cat wrapped in lights","m":3,"cmds":["=cam M 70 86 C 94 92 98 66 88 56 C 86 52 80 56 84 60 C 90 68 88 82 72 76 Z","=cam M 28 92 C 22 60 38 48 50 48 C 68 48 80 64 72 92 Z","=cam M 29 28 L 27 8 L 45 20 Z","=cam M 55 20 L 73 8 L 71 28 Z","=cam c 50 34 22","=nau M 45 13 L 50 22 L 55 13 Z","=nau M 29 34 L 37 36 L 29 39 Z","=nau M 71 34 L 63 36 L 71 39 Z","=trang c 42 34 6","=trang c 58 34 6","d 43 35 3","d 57 35 3","=hong M 47 42 L 53 42 L 50 45 Z","M 44 47 Q 47 49.7 50 47","M 50 47 Q 53 49.7 56 47","l 34 43 20 41","l 34 47 21 49","l 66 43 80 41","l 66 47 79 49","M 22 54 Q 50 72 80 54","M 22 70 Q 50 92 80 70","=vang e 32 62.4 2.6 3.6","l 32 58 32 60","=do e 46 66.4 2.6 3.6","l 46 62 46 64","=ngoc e 62 64.4 2.6 3.6","l 62 60 62 62","=ngoc e 32 80.4 2.6 3.6","l 32 76 32 78","=vang e 48 84.4 2.6 3.6","l 48 80 48 82","=do e 66 81.4 2.6 3.6","l 66 77 66 79","=trang e 40 92 8 4","e 40 92 8 4","=trang e 60 92 8 4","e 60 92 8 4","=do M 56 16 C 62 0 80 2 86 18 L 78 16 C 76 12 74 14 72 20 Z","=trang c 87 20 4.5","c 87 20 4.5","l 6 96 94 96"]},{"name":"gau-bac-cuc","title":"Gấu trắng uống cacao|A polar bear with cocoa","m":3,"cmds":["=trang M 12 92 C 14 82 28 84 34 82 L 72 84 C 84 82 92 86 90 92 C 76 100 24 100 12 92 Z","M 12 92 C 14 82 28 84 34 82 L 72 84 C 84 82 92 86 90 92 C 76 100 24 100 12 92 Z","=trang e 50 68 27 24","e 50 68 27 24","=trang c 31 17 8","c 31 17 8","=trang c 69 17 8","c 69 17 8","=hong c 31 17 4","=hong c 69 17 4","=trang c 50 34 22","c 50 34 22","=be e 50 42 11 8","e 50 42 11 8","=den e 50 38 4.5 3","M 50 41 L 50 45","M 46 45 Q 50 48.6 54 45","M 36.8 30 Q 40 33.84 43.2 30","M 56.8 30 Q 60 33.84 63.2 30","=hong c 33 40 3.2","=hong c 67 40 3.2","=do M 31 49 Q 50 61 69 49 L 71 57 Q 50 70 29 57 Z","=do M 62 57 L 70 78 L 61 80 L 55 61 Z","=ngoc M 58 72 C 70 68 72 84 58 82 L 58 79 C 66 81 66 72 58 75 Z","=ngoc r 40 66 19 19 3","r 40 66 19 19 3","=trang c 49.5 75 3","=trang e 38 75 8 6","e 38 75 8 6","=trang e 61 75 6 5","e 61 75 6 5","=trang e 32 89 10 6","e 32 89 10 6","=trang e 68 89 10 6","e 68 89 10 6","d 29 89 1.6","d 34 91 1.6","d 66 91 1.6","d 71 89 1.6","M 44 64 C 38 58 48 56 42 50","d 12 18 1.6","d 88 30 1.6","d 84 68 1.6","d 10 56 1.2"]},{"name":"qua-cau-tuyet","title":"Cả mùa đông trong quả cầu|Winter in a snow globe","m":3,"cmds":["=kem c 50 42 37","c 50 42 37","=trang M 17 59 Q 34 48 52 58 Q 68 46 83 57 C 76 72 64 79 50 79 C 36 79 24 72 17 59 Z","M 17 59 Q 34 48 52 58 Q 68 46 83 57 C 76 72 64 79 50 79 C 36 79 24 72 17 59 Z","=nau r 26.7 57.6 6.6000000000000005 6.6000000000000005","=la M 30 31.199999999999996 L 45.400000000000006 48.8 L 36.6 46.599999999999994 L 49.8 59.8 L 10.2 59.8 L 23.4 46.599999999999994 L 14.599999999999998 48.8 Z","=do r 50 45 20 18","r 50 45 20 18","=nau M 46 47 L 60 32 L 74 47 Z","=trang M 52 40 L 60 32 L 68 40 Q 64 43 60 39 Q 56 43 52 40 Z","M 52 40 L 60 32 L 68 40 Q 64 43 60 39 Q 56 43 52 40 Z","=vang r 57 52 7 11 3","=vang r 66 30 4 9","=trang c 45 66 5","c 45 66 5","=trang c 45 58 3.6","c 45 58 3.6","d 44 57 0.9","d 47 57 0.9","d 30 24 1.4","d 44 14 1.4","d 70 20 1.4","d 48 28 1.4","d 80 38 1.4","d 20 40 1.4","d 76 52 1.4","d 58 11 1.4","M 22 32 Q 26 20 36 14","=do M 24 74 Q 50 86 76 74 L 84 94 L 16 94 Z","=vang M 22 80 Q 50 92 79 80 L 80 85 Q 50 97 20 85 Z","l 8 95 92 95"]},{"name":"hop-banh-chuot","title":"Chú chuột trộm bánh quy|A cookie thief","m":3,"cmds":["=xanh e 56 22 24 13 -26","=kem e 56 22 18 9 -26","=la e 50 25 7 3 -40","=la e 62 17 7 3 -10","=do c 56 22 3","=vang M 21 23 L 26.3 32.7 L 37.2 34.7 L 29.6 42.8 L 31 53.8 L 21 49 L 11 53.8 L 12.4 42.8 L 4.8 34.7 L 15.7 32.7 Z","d 21 40 1.6","d 21 33 1.2","=nau c 40 42 13","d 35 39 1.8","d 45 39 1.8","M 35 46 Q 40 50.5 45 46","=nau M 58 28 L 69 56 L 46 56 Z","M 54 43 Q 59 47 64 43 M 51 50 Q 59 55 66 50","=xanh M 6 52 L 68 52 L 65 86 C 56 96 18 96 9 86 Z","=ngoc e 37 52 31 6.5","M 9 66 Q 16 74 23 66 Q 30 74 37 66 Q 44 74 51 66 Q 58 74 66 66","=vang c 18 80 2.6","=vang c 31 83 2.6","=vang c 44 83 2.6","=vang c 56 80 2.6","M 92 90 C 100 92 100 72 92 76","=xam e 83 84 11 11","=xam c 68 63 5.5","=xam c 84 61 5.5","=hong c 68 63 2.8","=hong c 84 61 2.8","=xam c 76 71 10","d 72 69 1.4","d 79 69 1.4","=hong c 75 75 2","l 69 75 60 73","l 69 77 61 79","l 82 75 91 73","l 82 77 90 79","=be c 73 85 7","c 73 85 7","=nau c 70 83 1.3","=nau c 75 87 1.3","=nau c 76 82 1.3","=xam e 66 86 3 2.6","e 66 86 3 2.6","=xam e 81 86 3 2.6","e 81 86 3 2.6","l 3 96 97 96"]},{"name":"khinh-khi-cau","title":"Cún con đi khinh khí cầu|A puppy’s balloon ride","m":5,"cmds":["l 50 9 50 1","=do M 50 1 Q 60 -1 68 4 Q 60 5 50 7 Z","=kem M 50 8 C 86 8 88 44 59 62 L 41 62 C 12 44 14 8 50 8 Z","M 50 8 C 86 8 88 44 59 62 L 41 62 C 12 44 14 8 50 8 Z","=do M 50 8 C 42 20 42 46 47 62 L 53 62 C 58 46 58 20 50 8 Z","=do M 36 11 C 18 22 20 44 41 62 L 43 61 C 30 42 26 24 36 11 Z","=do M 64 11 C 82 22 80 44 59 62 L 57 61 C 70 42 74 24 64 11 Z","=la M 17 31 Q 50 45 83 31 L 83 37 Q 50 52 17 37 Z","=do M 20 34 C 11 26 11 42 20 34 Z","=do M 20 34 C 29 26 29 42 20 34 Z","=do M 19 34 L 15 43 L 19 42 L 20 36 L 22 42 L 25 43 L 21 34 Z","=do M 50 41 C 41 33 41 49 50 41 Z","=do M 50 41 C 59 33 59 49 50 41 Z","=do M 49 41 L 45 50 L 49 49 L 50 43 L 52 49 L 55 50 L 51 41 Z","=do M 80 34 C 71 26 71 42 80 34 Z","=do M 80 34 C 89 26 89 42 80 34 Z","=do M 79 34 L 75 43 L 79 42 L 80 36 L 82 42 L 85 43 L 81 34 Z","l 41 62 34 80","l 59 62 66 80","=do r 52 70 9 10 1","r 52 70 9 10 1","=vang r 55 70 3 10","=trang r 60 66 7 14 1","r 60 66 7 14 1","=ngoc r 62 66 3 14","=cam c 41 70 9","=nau e 31 72 4 8 22","=nau e 51 72 4 8 -22","d 38 68 1.4","d 44 68 1.4","=kem e 41 74 5 3.6","=den e 41 72.5 2.2 1.6","M 38 75 Q 41 78 44 75","=do M 34 62 C 35 52 46 50 49 62 Z","=trang r 32 60 18 4 2","r 32 60 18 4 2","=trang c 50 54 2.8","c 50 54 2.8","=be M 30 79 L 70 79 L 65 96 L 35 96 Z","M 30 79 L 70 79 L 65 96 L 35 96 Z","M 33 85 L 67 85 M 34 91 L 66 91 M 40 80 L 42 95 M 50 80 L 50 95 M 60 80 L 58 95","=cam c 37 79 3","=cam c 47 79 3","M 4 58 C 2 50 14 48 16 54 C 24 50 28 60 20 60 L 6 60 Z","M 76 74 C 74 66 86 64 88 70 C 96 66 100 76 92 76 L 78 76 Z","d 10 16 1.4","d 90 14 1.4","d 14 82 1.4","d 92 92 1.2"]},{"name":"huou-cay-thong","title":"Hươu cao cổ đứng cạnh cây thông sọc|A giraffe by a striped tree","m":5,"cmds":["=do M 63 27 Q 72 18 81 24 Q 72 26 63 27 Z","=xanh M 60 35 Q 72 26 84 32 Q 72 34 60 35 Z","=cam M 58 44 Q 72 35 86 41 Q 72 43 58 44 Z","=la M 55 53 Q 72 44 89 50 Q 72 52 55 53 Z","=do M 53 62 Q 72 53 91 59 Q 72 61 53 62 Z","=xanh M 51 71 Q 72 62 93 68 Q 72 70 51 71 Z","=cam M 49 80 Q 72 71 95 77 Q 72 79 49 80 Z","=nau r 69 81 6 13","=vang M 72 2 L 74.6 8.4 L 81.5 8.9 L 76.3 13.4 L 77.9 20.1 L 72 16.5 L 66.1 20.1 L 67.7 13.4 L 62.5 8.9 L 69.4 8.4 Z","=do c 66 36 2.6","=vang c 80 45 2.6","=do c 60 54 2.6","=vang c 74 63 2.6","=do c 86 72 2.6","=ngoc c 64 73 2.6","=vang r 17 72 5 21","=vang r 27 74 5 19","=vang r 39 74 5 19","=vang r 48 72 5 21","=den r 16 90 7 4","=den r 26 90 7 4","=den r 38 90 7 4","=den r 47 90 7 4","=vang e 34 70 21 12","=vang M 24 24 L 36 24 L 42 66 L 28 68 Z","l 24 15 21 6","l 33 15 35 6","=nau c 21 6 3","=nau c 35 6 3","=vang e 17 20 7 3.5 -30","=vang e 41 19 7 3.5 30","=vang e 28 22 13 11","=be e 21 27 9 7","M 21.4 19 Q 24 22.12 26.6 19","M 32.4 19 Q 35 22.12 37.6 19","d 18 26 1","d 23 26 1","M 17 30 Q 21 33.6 25 30","=nau c 33 40 3","=nau c 31 53 3.4","=nau c 44 71 4","=nau c 24 72 3.4","=nau c 34 75 2.6","=do M 24 36 L 37 34 L 38 40 L 25 43 Z","=xanh M 25 43 L 38 40 L 39 47 L 26 50 Z","=do M 26 50 L 39 47 L 40 53 L 27 56 Z","=do M 37 46 L 50 58 L 45 63 L 36 53 Z","l 46 63 47 67","l 50 60 52 63","M 55 66 C 62 66 62 74 60 78","=den e 60 80 2.6 4","l 6 94 96 94","d 8 40 1.4","d 48 14 1.4","d 94 30 1.4","d 10 62 1.4"]},{"name":"ca-nha-ben-cay","title":"Cả nhà đứng quanh cây thông|The family around the tree","m":5,"cmds":["=nau r 46 78 8 12","r 46 78 8 12","=la M 50 38 L 70 80 L 30 80 Z","=la M 50 24 L 66 58 L 34 58 Z","=la M 50 14 L 61 38 L 39 38 Z","=do M 50 4 L 52.1 9.1 L 57.6 9.5 L 53.4 13.1 L 54.7 18.5 L 50 15.6 L 45.3 18.5 L 46.6 13.1 L 42.4 9.5 L 47.9 9.1 Z","=do c 47 30 2.4","=vang c 56 45 2.4","=do c 44 52 2.4","=do c 58 66 2.4","=vang c 45 69 2.4","=vang c 37 75 2.4","=do c 62 76 2.4","=den r 4 72 5 16","=den r 13 72 5 16","=den e 5.5 89 4.5 2","=den e 16.5 89 4.5 2","=hong M 5 54 L 17 54 L 22 76 L 0 76 Z","=be c 11 48 7.5","=den M 3 48 C 0 35 22 35 19 48 C 14 43 8 43 3 48 Z","d 8.4 47.5 1","d 13.6 47.5 1","M 8.6 51 Q 11 53.16 13.4 51","=xanh r 19 64 5 16","=xanh r 28 64 5 16","=den e 20.5 81 4.5 2","=den e 31.5 81 4.5 2","=trang M 20 46 L 32 46 L 37 68 L 15 68 Z","=be c 26 40 7.5","=nau M 18 40 C 15 27 37 27 34 40 C 29 35 23 35 18 40 Z","d 23.4 39.5 1","d 28.6 39.5 1","M 23.6 43 Q 26 45.16 28.4 43","M 20 46 L 32 46 L 37 68 L 15 68 Z","=do r 18 52 16 3.4","=do r 17 60 18 3.4","=xam r 67 65 5 16","=xam r 76 65 5 16","=den e 68.5 82 4.5 2","=den e 79.5 82 4.5 2","=do M 68 47 L 80 47 L 85 69 L 63 69 Z","=be c 74 41 7.5","=den M 66 41 C 63 28 85 28 82 41 C 77 36 71 36 66 41 Z","d 71.4 40.5 1","d 76.6 40.5 1","M 71.6 44 Q 74 46.16 76.4 44","=nau r 82 76 5 16","=nau r 91 76 5 16","=den e 83.5 93 4.5 2","=den e 94.5 93 4.5 2","=xanh M 83 58 L 95 58 L 100 80 L 78 80 Z","=be c 89 52 7.5","=vang M 81 52 C 78 39 100 39 97 52 C 92 47 86 47 81 52 Z","d 86.4 51.5 1","d 91.6 51.5 1","M 86.6 55 Q 89 57.16 91.4 55","=trang r 67 56 12 11 1","r 67 56 12 11 1","=la r 71.5 56 3 11","=ngoc r 5 62 7 8 1","M 7 60 Q 5 56 8 53","M 10 60 Q 8 56 11 53","=do M 68 34 C 70 26 80 24 82 34 Z","=trang c 75 25 2.6","l 2 91 98 91","d 16 14 1.4","d 82 12 1.4","d 30 24 1.2","d 92 30 1.2","d 8 30 1.2"]},{"name":"lang-tuyet","title":"Làng nhỏ trong đêm tuyết|A village on a snowy night","m":5,"cmds":["=xanh r 4 4 92 66 6","=vang c 78 19 10","=xanh c 73 15 8","=vang M 30 10 L 31.1 12.5 L 33.8 12.8 L 31.7 14.6 L 32.4 17.2 L 30 15.8 L 27.6 17.2 L 28.3 14.6 L 26.2 12.8 L 28.9 12.5 Z","=trang M 4 60 Q 28 42 56 58 Q 78 46 96 56 L 96 92 Q 96 96 92 96 L 8 96 Q 4 96 4 92 Z","M 4 60 Q 28 42 56 58 Q 78 46 96 56 L 96 92 Q 96 96 92 96 L 8 96 Q 4 96 4 92 Z","=nau r 11.8 59 4.5 4.5","=la M 14 41 L 24.5 53 L 18.5 51.5 L 27.5 60.5 L 0.5 60.5 L 9.5 51.5 L 3.5 53 Z","=nau r 85.9 59.2 4.199999999999999 4.2","=la M 88 42.4 L 97.8 53.6 L 92.2 52.2 L 100.6 60.6 L 75.4 60.6 L 83.8 52.2 L 78.2 53.6 Z","=nau r 50.2 55.6 3.5999999999999996 3.6","=la M 52 41.2 L 60.4 50.8 L 55.6 49.6 L 62.8 56.8 L 41.2 56.8 L 48.4 49.6 L 43.6 50.8 Z","=do r 24 56 24 22","r 24 56 24 22","=nau M 20 58 L 36 40 L 52 58 Z","=trang M 28 49 L 36 40 L 44 49 Q 40 53 36 48 Q 32 53 28 49 Z","M 28 49 L 36 40 L 44 49 Q 40 53 36 48 Q 32 53 28 49 Z","=vang r 28 62 7 7","l 31.5 62 31.5 69","=den r 39 66 6 12 3","=ngoc r 60 58 22 20","r 60 58 22 20","=nau M 56 60 L 71 44 L 86 60 Z","=trang M 63 52 L 71 44 L 79 52 Q 75 56 71 51 Q 67 56 63 52 Z","M 63 52 L 71 44 L 79 52 Q 75 56 71 51 Q 67 56 63 52 Z","=vang r 72 63 7 7","l 75.5 63 75.5 70","=den r 63 66 6 12 3","=nau r 76 42 4 9","M 78 40 C 74 36 82 34 78 30 C 74 26 82 24 79 21","M 42 78 Q 52 84 44 90 Q 38 94 44 96","M 49 78 Q 62 85 54 91 Q 50 94 56 96","=trang c 17 84 7","c 17 84 7","=trang c 17 73 5","c 17 73 5","=cam M 18 73 L 26 74 L 18 76 Z","d 15 71 1","d 19 71 1","=do r 12 77 10 3","d 17 84 1.2","=nau r 82.1 91.4 3.9000000000000004 3.9","=la M 84 75.8 L 93.1 86.2 L 87.9 84.9 L 95.7 92.7 L 72.3 92.7 L 80.1 84.9 L 74.9 86.2 Z","=trang c 12 18 1.6","=trang c 20 32 1.6","=trang c 46 12 1.6","=trang c 58 26 1.6","=trang c 44 34 1.6","=trang c 90 38 1.6","=trang c 12 46 1.6","=trang c 64 10 1.6","=trang c 88 8 1.6","=trang c 38 24 1.6"]},{"name":"ket-ong-khoi","title":"Ông già Noel kẹt trong ống khói|Santa stuck in the chimney","m":5,"cmds":["=vang c 16 16 10","=vang c 14 14 3","=do M 34 56 L 30 26 L 41 22 L 45 56 Z","=do M 48 56 L 58 24 L 68 29 L 59 56 Z","=trang r 28 22 15 8 3","r 28 22 15 8 3","=trang M 56 22 L 70 28 L 67 35 L 54 29 Z","M 56 22 L 70 28 L 67 35 L 54 29 Z","=den M 29 22 C 26 8 36 6 40 10 L 42 22 Z","=den M 29 17 C 20 14 20 24 31 22 Z","=den M 57 23 L 61 8 C 68 4 78 10 72 16 L 70 28 Z","=do r 28 58 38 30 1","r 28 58 38 30 1","M 28 68 L 66 68 M 28 78 L 66 78 M 40 58 L 40 68 M 54 68 L 54 78 M 40 78 L 40 88","=trang M 24 56 C 24 48 70 48 70 56 L 70 61 Q 66 66 61 61 Q 56 67 50 61 Q 44 66 39 61 Q 33 67 24 60 Z","M 24 56 C 24 48 70 48 70 56 L 70 61 Q 66 66 61 61 Q 56 67 50 61 Q 44 66 39 61 Q 33 67 24 60 Z","=nau M 2 98 L 48 82 L 96 98 Z","=trang M 2 98 L 48 82 L 96 98 L 86 98 L 76 93 L 66 97 L 48 90 L 30 97 L 20 93 L 12 98 Z","M 2 98 L 48 82 L 96 98 L 86 98 L 76 93 L 66 97 L 48 90 L 30 97 L 20 93 L 12 98 Z","=vang c 80 53 8","=cam M 72 52 L 66 55 L 72 57 Z","d 76 51 1.4","=cam M 85 53 C 91 50 93 56 89 58 Z","l 77 61 76 66","l 83 61 84 66","=nau r 70 66 24 3 1","=be M 6 78 C 0 66 6 56 14 58 L 12 52 L 22 54 L 20 59 C 30 64 28 76 22 82 Z","M 6 78 C 0 66 6 56 14 58 L 12 52 L 22 54 L 20 59 C 30 64 28 76 22 82 Z","=ngoc r 12 34 11 11 1","r 12 34 11 11 1","=do r 16 34 3 11","=la r 80 72 12 11 1","r 80 72 12 11 1","=vang r 84.5 72 3 11","=vang r 6 86 10 9 1","r 6 86 10 9 1","=man r 9.5 86 3 9","M 14 50 L 16 46 M 8 48 L 8 44 M 74 40 Q 82 34 86 40","d 46 10 1.6","d 90 14 1.6","d 82 30 1.2","d 8 30 1.2"]},{"name":"ca-voi-cho-nha","title":"Cá voi chở làng Giáng sinh|A whale carrying Christmas","m":5,"cmds":["=xanh M 8 62 C 8 44 26 40 46 40 C 68 40 78 52 86 56 C 92 54 88 42 82 38 C 90 36 93 42 95 46 C 96 40 99 36 102 38 C 102 46 100 50 97 52 C 100 66 90 78 68 80 C 40 86 8 82 8 62 Z","=kem M 10 68 C 24 74 46 74 62 70 C 56 82 20 84 10 68 Z","M 10 68 C 24 74 46 74 62 70 C 56 82 20 84 10 68 Z","M 20 72 L 22 78 M 30 73 L 31 80 M 40 73 L 41 80 M 50 72 L 50 78","M 18.4 58 Q 22 62.32 25.6 58","=hong c 30 65 3.6","=hong c 30 65 3.6","M 9 65 Q 14 69.5 19 65","=trang M 30 42 Q 42 32 52 40 Q 62 34 72 45 Q 52 39 30 42 Z","M 30 42 Q 42 32 52 40 Q 62 34 72 45 Q 52 39 30 42 Z","=do r 42 24 16 16","r 42 24 16 16","=nau M 39 26 L 50 13 L 61 26 Z","=trang M 44 20 L 50 13 L 56 20 Q 53 23 50 19 Q 47 23 44 20 Z","M 44 20 L 50 13 L 56 20 Q 53 23 50 19 Q 47 23 44 20 Z","=vang r 47 29 6 6","=nau r 31.8 38 4.5 4.5","=la M 34 20 L 44.5 32 L 38.5 30.5 L 47.5 39.5 L 20.5 39.5 L 29.5 30.5 L 23.5 32 Z","=nau r 64.4 40.8 3.3000000000000003 3.3","=la M 66 27.6 L 73.7 36.4 L 69.3 35.3 L 75.9 41.9 L 56.1 41.9 L 62.7 35.3 L 58.3 36.4 Z","=trang c 75 46 4","c 75 46 4","=trang c 75 39 3","c 75 39 3","d 74 38 .8","d 77 38 .8","=do M 10 49 C 8 36 22 32 30 40 L 27 44 C 22 41 20 45 20 46 Z","=trang M 9 47 L 22 43 L 23 48 L 10 52 Z","M 9 47 L 22 43 L 23 48 L 10 52 Z","=trang c 31 42 3.4","c 31 42 3.4","=vang M 16 9 L 17.9 13.5 L 22.7 13.8 L 19 17 L 20.1 21.7 L 16 19.2 L 11.9 21.7 L 13 17 L 9.3 13.8 L 14.1 13.5 Z","M 20 30 Q 18 24 16 22","=vang c 84 14 9","=trang c 80 11 8","M 4 90 Q 12 84 20 90 Q 28 96 36 90 Q 44 84 52 90 Q 60 96 68 90 Q 76 84 84 90 Q 90 95 96 90","M 20 96 Q 26 92 32 96 Q 38 100 44 96","d 30 10 1.4","d 66 8 1.4","d 94 26 1.4","d 6 28 1.2"]}];
+const MAU = {"do":"#c23b3b","la":"#2f6e4b","vang":"#eab03a","xanh":"#3a6f9c","nau":"#9c6236","be":"#e8c391","kem":"#fff0d2","hong":"#ee9a96","ngoc":"#4fa79b","cam":"#e8772e","xam":"#c5cdd0","man":"#a93d63","oliu":"#8a9a3b","tim":"#b7a2d8","san":"#e8665a"};
+const $ = id => document.getElementById(id);
+const nho = { get(k, d) { try { return JSON.parse(localStorage.getItem('wd-' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('wd-' + k, JSON.stringify(v)); } catch {} } };
+const NHAN = { 2: 'Nhanh tay · Quick · 2 phút', 3: 'Vừa sức · Medium · 3 phút', 5: 'Thử thách · Challenge · 5 phút' };
+// vân sáp thu nhỏ: hình hiện to nên vân gốc trông như nét phải vẽ theo
+const svg = h => VE.toSVG(h, { colors: MAU, id: h.name + '-' }).replace('patternTransform="rotate(32)"', 'patternTransform="rotate(32) scale(.45)"');
+
+let loc = nho.get('loc', 0), daRa = nho.get('da-ra', []), keu = nho.get('keu', true);
+let dang = null, tong = 0, con = 0, moc = 0, chay = false, dong_ho = 0, mo_luc = 0;
+
+/* bốc hình không lặp lại cho tới khi hết lượt */
+function boc() {
+  const nhom = HINH.filter(h => !loc || h.m === loc);
+  let de = nhom.filter(h => !daRa.includes(h.name));
+  if (!de.length) {
+    daRa = daRa.filter(n => !nhom.some(h => h.name === n));
+    de = nhom.filter(h => !dang || h.name !== dang.name);
+  }
+  const h = de[Math.floor(Math.random() * de.length)];
+  daRa.push(h.name); nho.set('da-ra', daRa);
+  return h;
+}
+
+function mo() {
+  am(); giuSang();
+  dang = boc();
+  const [vi, en] = dang.title.split('|');
+  $('muc').textContent = NHAN[dang.m];
+  $('ten').innerHTML = '';
+  $('ten').append(vi, Object.assign(document.createElement('span'), { className: 'en', textContent: en }));
+  const giay = $('giay');
+  giay.innerHTML = svg(dang);
+  giay.setAttribute('role', 'img'); giay.setAttribute('aria-label', vi);
+  $('dau').hidden = true; $('het').hidden = true; $('ve').hidden = false;
+  giay.classList.remove('moi-mo'); void giay.offsetWidth; giay.classList.add('moi-mo');
+  mo_luc = Date.now();
+  tong = con = dang.m * 60000;
+  tiepTuc();
+}
+
+function tiepTuc() {
+  chay = true; moc = Date.now() + con;
+  clearInterval(dong_ho); dong_ho = setInterval(nhipDongHo, 200);
+  nhipDongHo();
+}
+function tamDung() { if (!chay) return; con = Math.max(0, moc - Date.now()); chay = false; clearInterval(dong_ho); ve_gio(); }
+function nhipDongHo() {
+  const truoc = con;
+  con = Math.max(0, moc - Date.now());
+  if (truoc > 10000 && con <= 10000 && con > 0) reo([880], .12);
+  ve_gio();
+  if (!con) { chay = false; clearInterval(dong_ho); $('het').hidden = false; $('tiep').focus(); reo([784, 988, 1175, 1568, 1175, 1568], .2); }
+}
+function ve_gio() {
+  const s = Math.ceil(con / 1000);
+  $('gio').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  $('con').style.width = (tong ? con / tong * 100 : 0) + '%';
+  $('ve').classList.toggle('gap', chay && s <= 10 && s > 0);
+  $('dung').textContent = !con ? 'Vẽ lại · Restart' : chay ? 'Tạm dừng · Pause' : 'Vẽ tiếp · Resume';
+}
+function themPhut() {
+  const het = !con;
+  con = (chay ? Math.max(0, moc - Date.now()) : con) + 60000;
+  tong = Math.max(tong, con); $('het').hidden = true;
+  if (chay || het) tiepTuc(); else ve_gio();
+}
+function veDau() {
+  clearInterval(dong_ho); chay = false;
+  $('ve').hidden = true; $('het').hidden = true; $('dau').hidden = false;
+}
+
+/* âm thanh: vài tiếng chuông tự tổng hợp, không cần tệp */
+let ac = null;
+function am() { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch {} }
+function reo(not, to) {
+  if (!keu || !ac) return;
+  not.forEach((f, i) => {
+    const t = ac.currentTime + i * .18, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(to, t); g.gain.exponentialRampToValueAtTime(.001, t + .7);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .75);
+  });
+}
+function veChuong() { $('chuong').textContent = keu ? 'Chuông: bật · Sound on' : 'Chuông: tắt · Sound off'; }
+
+/* giữ màn hình không tắt trong lúc vẽ */
+let khoa = null;
+async function giuSang() { try { khoa = await navigator.wakeLock?.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('ve').hidden) giuSang(); });
+
+$('dau').addEventListener('click', e => { if (!e.target.closest('.loc')) mo(); });
+document.querySelectorAll('.loc button').forEach(b => b.addEventListener('click', () => { loc = +b.dataset.m; nho.set('loc', loc); veLoc(); }));
+function veLoc() { document.querySelectorAll('.loc button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === loc)); }
+$('dung').onclick = () => { if (chay) tamDung(); else { if (!con) con = tong = dang.m * 60000; tiepTuc(); } };
+$('khac').onclick = mo;
+$('them').onclick = themPhut;
+$('them-het').onclick = e => { e.stopPropagation(); themPhut(); };
+$('tiep').onclick = e => { e.stopPropagation(); mo(); };
+$('het').onclick = e => { if (e.target === $('het')) $('het').hidden = true; };
+$('ve-dau').onclick = veDau;
+$('chuong').onclick = () => { keu = !keu; nho.set('keu', keu); veChuong(); am(); reo([1175], .15); };
+const root = document.documentElement;
+if (!root.requestFullscreen) $('toan').hidden = true;
+$('toan').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen())?.catch(() => {}); };
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') return veDau();
+  if (e.target.closest('button')) return;                   // nút đang được chọn tự xử lý
+  if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    if (!$('dau').hidden || !$('het').hidden) mo(); else $('dung').click();
+  }
+  if (e.key === 'ArrowRight' && !$('ve').hidden) mo();
+});
+
+/* tuyết rơi nhẹ phía sau */
+(() => {
+  const c = $('tuyet'), g = c.getContext('2d');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let w, h, hat = [];
+  const co = () => { w = c.width = innerWidth; h = c.height = innerHeight;
+    hat = Array.from({ length: Math.min(90, w / 14 | 0) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1.5 + Math.random() * 3, v: .25 + Math.random() * .6, p: Math.random() * 6 })); };
+  addEventListener('resize', co); co();
+  (function ve() {
+    g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,253,246,.5)';
+    for (const s of hat) {
+      s.y += s.v; s.p += .01; s.x += Math.sin(s.p) * .3;
+      if (s.y > h + 5) { s.y = -5; s.x = Math.random() * w; }
+      g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.3); g.fill();
+    }
+    requestAnimationFrame(ve);
+  })();
+})();
+
+$('qua').innerHTML = svg({ name: 'qua', cmds: [
+  '=do r 16 40 68 50 5', '=vang r 43 40 14 50', '=kem r 10 28 80 16 5', '=vang r 43 28 14 16',
+  '=vang M 50 28 C 26 2 12 30 50 28 Z', '=vang M 50 28 C 74 2 88 30 50 28 Z', '=cam c 50 27 6',
+  'M 25 62 Q 29 66 33 62', 'M 67 62 Q 71 66 75 62', '=hong c 26 72 4.5', '=hong c 74 72 4.5', 'M 44 74 Q 50 80 56 74',
+  'M 6 16 L 12 22', 'M 94 16 L 88 22', 'M 50 3 L 50 9'] });
+veLoc(); veChuong();
+</script>
+</body>
+</html>
